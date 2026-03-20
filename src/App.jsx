@@ -516,6 +516,12 @@ export default function App() {
     ["watchlist", "⭐ Watchlist"],
   ];
 
+  const navItems = Object.keys(PAGE_LABELS).map((page) => ({
+    page,
+    label: PAGE_LABELS[page],
+    icon: PAGE_ICONS[page],
+  }));
+
   return (
     <>
       <div className={`sbr ${statusBanner.mode}`.trim()}>{statusBanner.message}</div>
@@ -555,9 +561,9 @@ export default function App() {
 
       <div className="app">
         <div className="sb">
-          {Object.keys(PAGE_LABELS).map((page) => (
-            <button key={page} className={`sbtn ${currentPage === page ? "on" : ""}`} data-tip={PAGE_LABELS[page]} onClick={() => setCurrentPage(page)}>
-              {PAGE_ICONS[page]}
+          {navItems.map(({ page, label, icon }) => (
+            <button key={page} className={`sbtn ${currentPage === page ? "on" : ""}`} data-tip={label} onClick={() => setCurrentPage(page)}>
+              {icon}
             </button>
           ))}
           <div className="sb-div" />
@@ -964,6 +970,15 @@ export default function App() {
       <div className="tosts">
         {toasts.map((toast) => (
           <div key={toast.id} className="tst">{toast.message}</div>
+        ))}
+      </div>
+
+      <div className="mb-nav">
+        {navItems.map(({ page, label, icon }) => (
+          <button key={page} className={`mb-nav-btn ${currentPage === page ? "on" : ""}`} onClick={() => setCurrentPage(page)} aria-label={label}>
+            <span className="mb-nav-ico">{icon}</span>
+            <span className="mb-nav-lbl">{label}</span>
+          </button>
         ))}
       </div>
     </>
